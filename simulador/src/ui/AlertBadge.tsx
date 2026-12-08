@@ -14,14 +14,14 @@ interface AlertUi {
 }
 
 export const ALERT_UI: Record<ReturnType<typeof alertStatus>, AlertUi> = {
-  controlled: { label: "Controlled", color: "#1b5e20", background: "#c8e6c9", border: "#66bb6a" },
-  warning: { label: "Warning", color: "#7a5900", background: "#fff3c4", border: "#e6b800" },
-  outbreak: { label: "Outbreak", color: "#b71c1c", background: "#ffcdd2", border: "#e57373" },
-  extinct: { label: "Extinct", color: "#424242", background: "#eeeeee", border: "#bdbdbd" },
+  controlled: { label: "Controlada", color: "#1b5e20", background: "#c8e6c9", border: "#66bb6a" },
+  warning: { label: "Precaución", color: "#7a5900", background: "#fff3c4", border: "#e6b800" },
+  outbreak: { label: "Brote", color: "#b71c1c", background: "#ffcdd2", border: "#e57373" },
+  extinct: { label: "Extinta", color: "#424242", background: "#eeeeee", border: "#bdbdbd" },
 };
 
 /** Threshold hint shown next to the badge (numbers from core constants). */
-export const THRESHOLD_HINT = `Damage threshold: ${DAMAGE_THRESHOLD_LOW}-${DAMAGE_THRESHOLD_HIGH} larvae/plant (Saravia et al. 2014).`;
+export const THRESHOLD_HINT = `Umbral de daño: ${DAMAGE_THRESHOLD_LOW}-${DAMAGE_THRESHOLD_HIGH} larvas/planta (Saravia et al. 2014).`;
 
 export function AlertBadge({ pest }: { pest: number }) {
   const status = alertStatus(pest);
@@ -39,7 +39,7 @@ export function AlertBadge({ pest }: { pest: number }) {
         border: `1px solid ${ui.border}`,
       }}
     >
-      {ui.label} — P = {pest.toFixed(2)} larvae/plant
+      {ui.label} — P = {pest.toFixed(2)} larvas/planta
     </span>
   );
 }

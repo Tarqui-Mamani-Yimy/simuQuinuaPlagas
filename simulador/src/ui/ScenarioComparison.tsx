@@ -19,20 +19,20 @@ export function ScenarioComparison() {
   }), [rows]);
   const data = useMemo(() => ({
     labels: chart[0]?.t.map((day) => day.toFixed(0)) ?? [],
-    datasets: rows.map((row, index) => ({ label: row.name, data: chart[index].B, borderColor: COLORS[index], backgroundColor: COLORS[index], borderWidth: 2, pointRadius: 0 })),
+    datasets: rows.map((row, index) => ({ label: SCENARIOS[row.name as ScenarioName].label, data: chart[index].B, borderColor: COLORS[index], backgroundColor: COLORS[index], borderWidth: 2, pointRadius: 0 })),
   }), [chart, rows]);
   const options: ChartOptions<"line"> = useMemo(() => ({
     responsive: true,
     animation: false,
     interaction: { mode: "index", intersect: false },
     plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 9 } } } },
-    scales: { x: { title: { display: true, text: "Day" }, ticks: { maxTicksLimit: 7, font: { size: 9 } } }, y: { title: { display: true, text: "B (g/plant)" }, ticks: { font: { size: 9 } } } },
+    scales: { x: { title: { display: true, text: "Día" }, ticks: { maxTicksLimit: 7, font: { size: 9 } } }, y: { title: { display: true, text: "B (g/planta)" }, ticks: { font: { size: 9 } } } },
   }), []);
 
   return <div>
     <Line data={data} options={options} />
     <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11 }}>
-      <thead><tr><th align="left">Scenario</th><th>B(180)</th><th>Loss</th><th>Peak P</th><th>Alert</th></tr></thead>
+      <thead><tr><th align="left">Escenario</th><th>B(180)</th><th>Pérdida</th><th>P máx.</th><th>Alerta</th></tr></thead>
       <tbody>{rows.map((row) => { const ui = ALERT_UI[row.alert]; return <tr key={row.name}>
         <td>{SCENARIOS[row.name as ScenarioName].label}</td><td align="right">{format(row.finalBiomass)}</td><td align="right">{format(row.yieldLossPercent)}%</td><td align="right">{format(row.peakPest)}</td>
         <td align="right"><span style={{ color: ui.color, background: ui.background, border: `1px solid ${ui.border}`, borderRadius: 8, padding: "2px 5px" }}>{ui.label}</span></td>

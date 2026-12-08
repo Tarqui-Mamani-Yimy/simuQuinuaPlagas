@@ -133,13 +133,13 @@ export function ModelEquations({ params, frost }: { params: CoupledParams; frost
       <div style={box}>
         <Symbolic frost={Boolean(frost)} />
       </div>
-      <div style={{ fontSize: 13, color: "#444" }}>With the current parameters (updates with the sliders):</div>
+      <div style={{ fontSize: 13, color: "#444" }}>Con los parámetros actuales (se actualiza al mover los controles):</div>
       <div style={box}>
         <WithValues params={params} frost={frost} />
       </div>
       <div style={{ fontSize: 12, color: "#555" }}>
-        B: crop biomass [g/plant] · P: kcona kcona larvae [larvae/plant] · E: parasitoids [per plant]. Solved with RK4
-        (h = 0.1 day); the pest capacity uses c·B plus a tiny regularizer so it never divides by zero.
+        B: biomasa del cultivo [g/planta] · P: larvas de kcona kcona [larvas/planta] · E: parasitoides [por planta]. Se
+        resuelve con RK4 (h = 0.1 día); la capacidad de la plaga usa c·B más un pequeño regularizador para no dividir nunca por cero.
       </div>
     </div>
   );

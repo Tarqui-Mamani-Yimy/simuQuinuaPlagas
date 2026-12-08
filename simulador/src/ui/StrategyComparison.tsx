@@ -15,6 +15,7 @@ import type { CoupledParams } from "../core/params";
 import { compareStrategies, type ComparisonSummary } from "../core/strategies";
 import type { FrostEvent } from "../core/events";
 import { ALERT_UI } from "./AlertBadge";
+import { STRATEGY_LABEL_ES } from "./labels";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
@@ -45,7 +46,7 @@ export function StrategyComparison({ params, frost }: { params: CoupledParams; f
       labels: chart[0]?.t.map((day) => day.toFixed(0)) ?? [],
       datasets: rows.flatMap((row, index) => [
         {
-          label: `${row.name} — B`,
+          label: `${STRATEGY_LABEL_ES[row.name]} — B`,
           data: chart[index].B,
           borderColor: COLORS[index],
           backgroundColor: COLORS[index],
@@ -54,7 +55,7 @@ export function StrategyComparison({ params, frost }: { params: CoupledParams; f
           yAxisID: "y",
         },
         {
-          label: `${row.name} — P`,
+          label: `${STRATEGY_LABEL_ES[row.name]} — P`,
           data: chart[index].P,
           borderColor: COLORS[index],
           backgroundColor: COLORS[index],
@@ -74,9 +75,9 @@ export function StrategyComparison({ params, frost }: { params: CoupledParams; f
       interaction: { mode: "index", intersect: false },
       plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 9 } } } },
       scales: {
-        x: { title: { display: true, text: "Day" }, ticks: { maxTicksLimit: 7, font: { size: 9 } } },
-        y: { title: { display: true, text: "B (g/plant)" }, ticks: { font: { size: 9 } } },
-        y1: { position: "right", title: { display: true, text: "P (larvae/plant)" }, grid: { drawOnChartArea: false }, ticks: { font: { size: 9 } } },
+        x: { title: { display: true, text: "Día" }, ticks: { maxTicksLimit: 7, font: { size: 9 } } },
+        y: { title: { display: true, text: "B (g/planta)" }, ticks: { font: { size: 9 } } },
+        y1: { position: "right", title: { display: true, text: "P (larvas/planta)" }, grid: { drawOnChartArea: false }, ticks: { font: { size: 9 } } },
       },
     }),
     [],
@@ -86,11 +87,11 @@ export function StrategyComparison({ params, frost }: { params: CoupledParams; f
     <div>
       <Line data={data} options={options} />
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11 }}>
-        <thead><tr><th align="left">Strategy</th><th>B(180)</th><th>Loss</th><th>Peak P</th><th>Alert</th></tr></thead>
+        <thead><tr><th align="left">Estrategia</th><th>B(180)</th><th>Pérdida</th><th>P máx.</th><th>Alerta</th></tr></thead>
         <tbody>{rows.map((row) => {
           const ui = ALERT_UI[row.alert];
           return <tr key={row.name}>
-            <td>{row.name}</td><td align="right">{format(row.finalBiomass)}</td><td align="right">{format(row.yieldLossPercent)}%</td><td align="right">{format(row.peakPest)}</td>
+            <td>{STRATEGY_LABEL_ES[row.name]}</td><td align="right">{format(row.finalBiomass)}</td><td align="right">{format(row.yieldLossPercent)}%</td><td align="right">{format(row.peakPest)}</td>
             <td align="right"><span style={{ color: ui.color, background: ui.background, border: `1px solid ${ui.border}`, borderRadius: 8, padding: "2px 5px" }}>{ui.label}</span></td>
           </tr>;
         })}</tbody>
