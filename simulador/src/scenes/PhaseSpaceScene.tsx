@@ -89,17 +89,17 @@ function PhaseContent({ solution, equilibria }: PhaseContentProps) {
       {/* Axis labels with the real (unnormalized) scale. */}
       <Html position={[BOX / 2, -BOX / 2 - 0.4, -BOX / 2]} center>
         <div style={labelStyle}>
-          B: 0–{formatMax(bounds.B)} g/plant
+          B: 0–{formatMax(bounds.B)} g/planta
         </div>
       </Html>
       <Html position={[-BOX / 2 - 0.4, BOX / 2, -BOX / 2]} center>
         <div style={labelStyle}>
-          P: 0–{formatMax(bounds.P)} larvae/plant
+          P: 0–{formatMax(bounds.P)} larvas/planta
         </div>
       </Html>
       <Html position={[-BOX / 2, -BOX / 2, BOX / 2 + 0.4]} center>
         <div style={labelStyle}>
-          E: 0–{formatMax(bounds.E)} parasitoids/plant
+          E: 0–{formatMax(bounds.E)} parasitoides/planta
         </div>
       </Html>
 

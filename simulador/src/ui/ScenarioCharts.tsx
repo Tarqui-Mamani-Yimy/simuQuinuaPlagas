@@ -46,7 +46,7 @@ export function ScenarioCharts({ solution }: { solution: Solution }) {
       labels: data.t.map((d) => d.toFixed(0)),
       datasets: [
         {
-          label: "B: crop biomass (g/plant)",
+          label: "B: biomasa del cultivo (g/planta)",
           data: data.B,
           borderColor: "#3f8f2f",
           backgroundColor: "#3f8f2f",
@@ -55,7 +55,7 @@ export function ScenarioCharts({ solution }: { solution: Solution }) {
           borderWidth: 2,
         },
         {
-          label: "P: pest (larvae/plant)",
+          label: "P: plaga (larvas/planta)",
           data: data.P,
           borderColor: "#c0392b",
           backgroundColor: "#c0392b",
@@ -64,7 +64,7 @@ export function ScenarioCharts({ solution }: { solution: Solution }) {
           borderWidth: 2,
         },
         {
-          label: "E: natural enemy (parasitoids/plant)",
+          label: "E: enemigo natural (parasitoides/planta)",
           data: data.E,
           borderColor: "#2471a3",
           backgroundColor: "#2471a3",
@@ -88,17 +88,17 @@ export function ScenarioCharts({ solution }: { solution: Solution }) {
       },
       scales: {
         x: {
-          title: { display: true, text: "Day" },
+          title: { display: true, text: "Día" },
           ticks: { maxTicksLimit: 10, font: { size: 10 } },
         },
         y: {
           position: "left",
-          title: { display: true, text: "Biomass B (g/plant)" },
+          title: { display: true, text: "Biomasa B (g/planta)" },
           ticks: { font: { size: 10 } },
         },
         y1: {
           position: "right",
-          title: { display: true, text: "P, E (per plant)" },
+          title: { display: true, text: "P, E (por planta)" },
           grid: { drawOnChartArea: false },
           ticks: { font: { size: 10 } },
         },

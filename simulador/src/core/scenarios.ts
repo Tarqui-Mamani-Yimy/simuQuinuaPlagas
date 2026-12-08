@@ -43,9 +43,9 @@ function scenarioParams(overrides: Partial<CoupledParams>): CoupledParams {
 export const SCENARIOS: Record<ScenarioName, Scenario> = {
   normal: {
     name: "normal",
-    label: "Normal year",
+    label: "Año normal",
     description:
-      "200-250 mm of rainfall. Typical seasonal growth with a parasitoid equilibrium.",
+      "200-250 mm de lluvia. Crecimiento estacional típico con equilibrio de parasitoides.",
     params: scenarioParams({
       seasonal: { r0: 0.040, epsilon: 0.40, T: CAMPAIGN_DAYS }, // r0 estimated, sensitivity [0.030, 0.050]; epsilon estimated (SENAMHI), sensitivity [0.0, 0.8]
       K: 100, // estimated, Geerts et al. 2009 (3000 kg/ha)
@@ -54,9 +54,9 @@ export const SCENARIOS: Record<ScenarioName, Scenario> = {
   },
   dry: {
     name: "dry",
-    label: "Dry year (drought)",
+    label: "Año seco (sequía)",
     description:
-      "Below 150 mm of rainfall. Stressed crop; rain no longer washes eggs or drowns larvae, so the pest surges and parasitoids suffer higher mortality.",
+      "Menos de 150 mm de lluvia. Cultivo estresado; la lluvia ya no lava los huevos ni ahoga a las larvas, por lo que la plaga se dispara y los parasitoides sufren mayor mortalidad.",
     params: scenarioParams({
       seasonal: { r0: 0.025, epsilon: 0.20, T: CAMPAIGN_DAYS }, // estimated, dry-year values from docs/parametros.md
       K: 60, // estimated, Geerts et al. 2009 (1800 kg/ha)
@@ -67,9 +67,9 @@ export const SCENARIOS: Record<ScenarioName, Scenario> = {
   },
   frost: {
     name: "frost",
-    label: "Year with critical frost",
+    label: "Año con helada crítica",
     description:
-      "Normal rainfall until day 120, when a clear calm night drops below -4 °C for over 4 hours. B falls 40% and the pest collapses because its carrying capacity Kp = c*B vanishes with the crop.",
+      "Lluvia normal hasta el día 120, cuando una noche despejada y sin viento baja de -4 °C durante más de 4 horas. B cae un 40 % y la plaga colapsa porque su capacidad de carga Kp = c*B desaparece con el cultivo.",
     params: scenarioParams({
       seasonal: { r0: 0.040, epsilon: 0.40, T: CAMPAIGN_DAYS }, // same rainfall regime as the normal year
       K: 100, // estimated, Geerts et al. 2009 (3000 kg/ha)
@@ -81,9 +81,9 @@ export const SCENARIOS: Record<ScenarioName, Scenario> = {
   },
   veryRainy: {
     name: "veryRainy",
-    label: "Very rainy year (humid)",
+    label: "Año muy lluvioso (húmedo)",
     description:
-      "Above 350 mm, well distributed. Maximum biomass; rain washes eggs and larvae, lowering the effective pest rate (mildiu risk not modeled).",
+      "Más de 350 mm, bien distribuidos. Biomasa máxima; la lluvia lava huevos y larvas y reduce la tasa efectiva de la plaga (el riesgo de mildiu no se modela).",
     params: scenarioParams({
       seasonal: { r0: 0.050, epsilon: 0.60, T: CAMPAIGN_DAYS }, // estimated, humid-year values from docs/parametros.md
       K: 150, // estimated, Geerts et al. 2009 (4500 kg/ha)

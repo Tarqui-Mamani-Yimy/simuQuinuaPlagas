@@ -7,6 +7,7 @@ import {
   type Point2,
   type Window2,
 } from "../core/phasePlane";
+import { EQUILIBRIUM_KIND_ES, EQUILIBRIUM_LABEL_ES } from "./labels";
 
 interface PhasePlane2DProps {
   params: CoupledParams;
@@ -96,7 +97,7 @@ export function PhasePlane2D({ params }: PhasePlane2DProps) {
         width="100%"
         viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
         role="img"
-        aria-label="Pest and natural enemy phase plane"
+        aria-label="Plano de fases plaga-enemigo natural"
         style={{ display: "block", background: "#fff", border: "1px solid #ddd", borderRadius: 6 }}
       >
         <rect x={PLOT.left} y={PLOT.top} width={plotWidth} height={plotHeight} fill="#fff" />
@@ -193,7 +194,7 @@ export function PhasePlane2D({ params }: PhasePlane2DProps) {
         })}
 
         <text x={(PLOT.left + PLOT.right) / 2} y="276" textAnchor="middle" fontSize="11" fill="#222">
-          P [larvae/plant]
+          P [larvas/planta]
         </text>
         <text
           x="13"
@@ -203,7 +204,7 @@ export function PhasePlane2D({ params }: PhasePlane2DProps) {
           fill="#222"
           transform={`rotate(-90 13 ${(PLOT.top + PLOT.bottom) / 2})`}
         >
-          E [parasitoids/plant]
+          E [parasitoides/planta]
         </text>
       </svg>
 
@@ -222,12 +223,12 @@ export function PhasePlane2D({ params }: PhasePlane2DProps) {
               }}
             />
             <span>
-              <strong>{equilibrium.label}</strong> ({formatNumber(equilibrium.point[0])}, {formatNumber(equilibrium.point[1])}) — {equilibrium.kind}; λ = {formatEigenvalue(equilibrium.eigenvalues[0].re, equilibrium.eigenvalues[0].im)}, {formatEigenvalue(equilibrium.eigenvalues[1].re, equilibrium.eigenvalues[1].im)}
+              <strong>{EQUILIBRIUM_LABEL_ES[equilibrium.label]}</strong> ({formatNumber(equilibrium.point[0])}, {formatNumber(equilibrium.point[1])}) — {EQUILIBRIUM_KIND_ES[equilibrium.kind]}; λ = {formatEigenvalue(equilibrium.eigenvalues[0].re, equilibrium.eigenvalues[0].im)}, {formatEigenvalue(equilibrium.eigenvalues[1].re, equilibrium.eigenvalues[1].im)}
             </span>
           </div>
         ))}
         <div style={{ color: "#555", fontSize: 11 }}>
-          Filled = stable · empty = unstable
+          Relleno = estable · vacío = inestable
         </div>
       </div>
     </div>
